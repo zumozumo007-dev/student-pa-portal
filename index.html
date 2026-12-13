@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Somsak Student PA Portal</title>
+<meta name="theme-color" content="#f5f5f7">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="PA Portal">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="progress" class="progress" aria-hidden="true"></div>
+
+<!-- Sign-in screen -->
+<section id="login" class="login" hidden>
+  <div class="login-card">
+    <div class="logo-badge" aria-hidden="true">PA</div>
+    <h1>Somsak Student PA Portal</h1>
+    <p class="muted">ลงชื่อเข้าใช้ด้วยบัญชี Google ที่ได้รับสิทธิ์</p>
+    <div id="gsi-button"></div>
+    <p id="login-error" class="error" role="alert"></p>
+  </div>
+</section>
+
+<!-- App shell -->
+<div id="app" class="app" hidden>
+  <aside class="sidebar" aria-label="เมนู">
+    <div class="brand">
+      <div class="logo-badge small" aria-hidden="true">PA</div>
+      <div class="brand-text">
+        <span class="brand-name">Somsak Student PA</span>
+        <span class="muted small-text">Portal</span>
+      </div>
+      <button id="menu-toggle" class="icon-btn only-mobile" aria-label="เปิดเมนู" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+    <div id="side-body" class="side-body">
+      <label class="field year-field">
+        <span class="label">ปี</span>
+        <select id="year-select"></select>
+      </label>
+      <nav id="nav" class="nav"></nav>
+      <div class="side-foot">
+        <div id="user-chip" class="user-chip"></div>
+        <button id="sign-out" class="link-btn">ออกจากระบบ</button>
+      </div>
+    </div>
+  </aside>
+
+  <main id="main" class="main">
+    <div id="year-banner" class="banner" hidden></div>
+    <div id="demo-banner" class="banner demo" hidden>โหมดตัวอย่าง: ยังไม่ได้เชื่อม Google Sheets การแก้ไขจะไม่ถูกบันทึกจริง</div>
+    <div id="view" class="view"></div>
+  </main>
+</div>
+
+<!-- Edit panel -->
+<div id="scrim" class="scrim" hidden></div>
+<aside id="panel" class="panel" aria-hidden="true" aria-labelledby="panel-title" role="dialog"></aside>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="config.js"></script>
+<script src="schema.js"></script>
+<script src="demo-data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
